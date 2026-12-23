@@ -18,26 +18,23 @@ const inter = Inter({
 export const metadata: Metadata = {
   // ── Titles ──────────────────────────────────────────────────────────────────
   title: {
-    // Keyword "uni grade app" front-loaded for higher relevance scoring
-    default: "Uni Grade App — GPA, CGPA & Attendance Calculator | UniGrade Pro",
+    default: "UniGrade Pro — SGPA, CGPA, Attendance & Study Planner for Students",
     template: "%s | UniGrade Pro",
   },
 
-  // ── Meta Description (≤ 155 chars) ──────────────────────────────────────────
-  // Char count: ~154 — front-loads primary keyword, includes core features
   description:
-    "Uni grade app for university students. Calculate GPA, CGPA & attendance, predict exam marks instantly. Free, fast & accurate — UniGrade Pro.",
+    "Free student workbench: calculate SGPA & CGPA, predict safe bunks (75% attendance), estimate required exam marks, and track deadlines with a focus timer.",
 
-  // ── Keywords ────────────────────────────────────────────────────────────────
   keywords: [
-    "uni grade app",
-    "GPA calculator",
+    "unigrade",
+    "unigrade pro",
+    "SGPA calculator",
     "CGPA calculator",
     "attendance calculator",
-    "student grade calculator",
-    "university grades",
-    "exam score predictor",
-    "required marks calculator",
+    "bunk calculator 75 percent",
+    "required marks predictor",
+    "student study planner",
+    "pomodoro timer for students",
   ],
 
   // ── Authorship ───────────────────────────────────────────────────────────────

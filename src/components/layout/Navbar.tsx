@@ -17,8 +17,8 @@ import {
   Clock,
   Target,
   LayoutDashboard,
+  CalendarClock,
   Star,
-  Github,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { UNIVERSITY_CONFIG } from "@/config/university";
@@ -137,11 +137,24 @@ export function Navbar() {
               </div>
 
               <Link
+                href="/planner"
+                className={cn(
+                  "flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                  pathname === "/planner"
+                    ? "text-primary bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                )}
+              >
+                <CalendarClock className="h-4 w-4" />
+                Planner
+              </Link>
+
+              <Link
                 href="/dashboard"
                 className={cn(
-                  "flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200",
+                  "flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                   pathname === "/dashboard"
-                    ? "text-primary bg-primary/8"
+                    ? "text-primary bg-primary/10"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 )}
               >
@@ -214,8 +227,15 @@ export function Navbar() {
               ))}
               <div className="pt-2 border-t border-border space-y-1">
                 <Link
+                  href="/planner"
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 text-foreground hover:bg-secondary transition-colors"
+                >
+                  <CalendarClock className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium">Study Planner &amp; Timer</span>
+                </Link>
+                <Link
                   href="/dashboard"
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-foreground hover:bg-secondary transition-colors"
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 text-foreground hover:bg-secondary transition-colors"
                 >
                   <LayoutDashboard className="h-4 w-4" />
                   <span className="text-sm font-medium">Dashboard</span>
