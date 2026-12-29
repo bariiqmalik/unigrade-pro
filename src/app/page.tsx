@@ -24,8 +24,8 @@ export default function HomePage() {
 
       <HeroSection />
 
-      {/* Optional ad slot — renders only when configured with a real slot ID */}
-      <AdBanner />
+      {/* Google AdSense responsive display unit (unigrade) */}
+      <AdBanner adSlot="9535565777" />
 
       <FeaturesSection />
       <GradeTableSection />
