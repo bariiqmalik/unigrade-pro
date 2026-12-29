@@ -187,6 +187,12 @@ export function Navbar() {
               </a>
               <ThemeToggle />
               <Link
+                href="/login"
+                className="hidden md:inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold border border-border hover:bg-secondary text-foreground transition-colors"
+              >
+                Sign in
+              </Link>
+              <Link
                 href="/calculator/gpa"
                 className="hidden md:inline-flex btn-primary text-xs px-4 py-2 gap-1.5"
               >
