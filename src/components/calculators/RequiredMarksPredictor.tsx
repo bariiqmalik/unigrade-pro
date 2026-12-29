@@ -8,6 +8,7 @@ import { GradeSelect } from "@/components/shared/GradeSelect";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { cn } from "@/lib/utils";
+import { ExportPDFButton } from "@/components/shared/ExportPDFButton";
 import { CheckCircle2, XCircle, Target, Info } from "lucide-react";
 
 export function RequiredMarksPredictor() {
@@ -30,10 +31,26 @@ export function RequiredMarksPredictor() {
     : 100;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div id="predictor-calculator-export" className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       {/* ── Inputs ── */}
       <div className="lg:col-span-3 space-y-6">
-        <h2 className="text-lg font-bold text-foreground">Predictor Inputs</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-foreground">Predictor Inputs</h2>
+          <ExportPDFButton
+            targetId="predictor-calculator-export"
+            filename="unigrade-required-marks"
+            options={{
+              title: "Required Marks Result",
+              formula: "ceil(((target - current) / finalWeight) × 100)",
+              gradingRules: UNIVERSITY_CONFIG.name,
+              inputs: [
+                { label: "Current Score", value: `${currentScore}/${100 - finalWeight}` },
+                { label: "Target Grade", value: targetGrade },
+                { label: "Final Weight", value: `${finalWeight}%` },
+              ],
+            }}
+          />
+        </div>
 
         {/* Current Score */}
         <div className="rounded-xl border border-border bg-card p-5 space-y-3">

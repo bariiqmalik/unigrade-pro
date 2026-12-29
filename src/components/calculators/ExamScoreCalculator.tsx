@@ -6,6 +6,7 @@ import { calculateExamScore } from "@/lib/calculations";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { cn } from "@/lib/utils";
+import { ExportPDFButton } from "@/components/shared/ExportPDFButton";
 
 interface ComponentSliderProps {
   label: string;
@@ -126,10 +127,27 @@ export function ExamScoreCalculator() {
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div id="exam-calculator-export" className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       {/* ── Sliders ── */}
       <div className="lg:col-span-3 space-y-4">
-        <h2 className="text-lg font-bold text-foreground">Score Components</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-foreground">Score Components</h2>
+          <ExportPDFButton
+            targetId="exam-calculator-export"
+            filename="unigrade-exam-score"
+            options={{
+              title: "Exam Score Result",
+              formula: "Total = Σ((score / max) × weight)",
+              gradingRules: UNIVERSITY_CONFIG.name,
+              inputs: [
+                { label: "Internal", value: String(scores.internal) },
+                { label: "Mid-Term", value: String(scores.midterm) },
+                { label: "Assignments", value: String(scores.assignment) },
+                { label: "Final Exam", value: String(scores.finalExam) },
+              ],
+            }}
+          />
+        </div>
         <div className="space-y-3">
           {components.map((comp) => (
             <ComponentSlider

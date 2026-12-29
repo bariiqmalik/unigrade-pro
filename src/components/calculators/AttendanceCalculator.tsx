@@ -8,6 +8,7 @@ import { calculateAttendance } from "@/lib/calculations";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { ExportPDFButton } from "@/components/shared/ExportPDFButton";
 import { AlertTriangle, CheckCircle2, XCircle, Info } from "lucide-react";
 
 const statusConfig = {
@@ -52,6 +53,16 @@ export function AttendanceCalculator() {
   const safeTotal = Math.max(0, Number.isFinite(total) ? total : 0);
   const safeAttended = Math.max(0, Math.min(safeTotal, Number.isFinite(attended) ? attended : 0));
   const result = calculateAttendance(safeAttended, safeTotal);
+
+  const persistAttendanceResult = (nextAttended: number, nextTotal: number) => {
+    if (typeof window === "undefined") return;
+    try {
+      const nextResult = calculateAttendance(nextAttended, nextTotal);
+      window.localStorage.setItem("unigrade_attendance", JSON.stringify(nextResult));
+    } catch {
+      // ignore storage errors
+    }
+  };
   const config = statusConfig[result.status];
   const pixelMood: PixelMood =
     result.percentage >= 99.9
@@ -63,10 +74,25 @@ export function AttendanceCalculator() {
           : "critical";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div id="attendance-calculator-export" className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       {/* ── Input Panel ── */}
       <div className="space-y-6">
-        <h2 className="text-lg font-bold text-foreground">Enter Attendance</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-foreground">Enter Attendance</h2>
+          <ExportPDFButton
+            targetId="attendance-calculator-export"
+            filename="unigrade-attendance"
+            options={{
+              title: "Attendance Result",
+              formula: "percentage = (attended / total) × 100",
+              gradingRules: `Min required ${UNIVERSITY_CONFIG.attendance.minRequired}%`,
+              inputs: [
+                { label: "Attended", value: String(safeAttended) },
+                { label: "Total", value: String(safeTotal) },
+              ],
+            }}
+          />
+        </div>
 
         {/* Attended */}
         <div className="space-y-3">
@@ -81,7 +107,9 @@ export function AttendanceCalculator() {
             value={attended}
             onChange={(e) => {
               const v = parseInt(e.target.value) || 0;
-              setAttended(Math.max(0, Math.min(v, total)));
+              const next = Math.max(0, Math.min(v, total));
+              setAttended(next);
+              persistAttendanceResult(next, total);
             }}
             className="input-premium text-2xl font-bold h-14 text-center"
           />
@@ -107,8 +135,11 @@ export function AttendanceCalculator() {
             value={total}
             onChange={(e) => {
               const v = parseInt(e.target.value) || 1;
-              setTotal(Math.max(1, v));
-              setAttended(Math.min(attended, v));
+              const nextTotal = Math.max(1, v);
+              const nextAttended = Math.min(attended, nextTotal);
+              setTotal(nextTotal);
+              setAttended(nextAttended);
+              persistAttendanceResult(nextAttended, nextTotal);
             }}
             className="input-premium text-2xl font-bold h-14 text-center"
           />

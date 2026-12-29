@@ -13,7 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dashboard",
     "/planner",
     "/how-we-calculate",
+    "/about",
+    "/contact",
     "/privacy",
+    "/terms",
   ];
 
   return routes.map((route) => ({
