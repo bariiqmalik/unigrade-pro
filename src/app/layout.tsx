@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { softwareApplicationSchema } from "@/lib/schemas";
 import "./globals.css";
@@ -135,6 +136,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <SpeedInsights /> {/* Injected real user experience tracking right here */}
+            <Analytics />
             <Footer />
           </div>
         </ThemeProvider>
