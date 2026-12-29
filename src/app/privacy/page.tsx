@@ -32,11 +32,14 @@ export default function PrivacyPage() {
       </section>
 
       <section className="card-premium p-6 space-y-2">
-        <h2 className="text-lg font-bold text-foreground">Analytics & Advertising</h2>
+        <h2 className="text-lg font-bold text-foreground">Analytics &amp; Advertising</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          The site includes Vercel Speed Insights for aggregated web performance metrics. Google
-          AdSense script is referenced in the layout; optional ad slots remain hidden until a valid
-          ad unit ID is configured.
+          This site loads <strong>Vercel Speed Insights</strong> for aggregated performance metrics
+          and <strong>Google AdSense</strong> (publisher <code>ca-pub-6775774159533443</code>,
+          display unit <code>9535565777</code> on the homepage) to display ads. Google and its
+          partners may use cookies to serve ads based on your visits to this and other sites. You
+          can manage ad personalization in your Google Ad Settings. A regional consent banner for
+          EEA/UK/Swiss visitors is still pending implementation.
         </p>
       </section>
 

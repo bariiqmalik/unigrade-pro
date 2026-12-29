@@ -15,7 +15,10 @@ const footerLinks = {
   Resources: [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/how-we-calculate", label: "How We Calculate" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
     { href: "/privacy", label: "Privacy Policy" },
+    { href: "/terms", label: "Terms of Use" },
     { href: "/#grade-system", label: "Grade System" },
     { href: "/#features", label: "Features" },
   ],

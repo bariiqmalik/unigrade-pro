@@ -8,6 +8,7 @@ import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
+import { ExportPDFButton } from "@/components/shared/ExportPDFButton";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
@@ -27,13 +28,26 @@ export function GPACalculator() {
   const ringColor = standingColors[result.standing] ?? "#4F46E5";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div id="gpa-calculator-export" className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       {/* ── Subjects Table ── */}
       <div className="lg:col-span-3 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">Subjects</h2>
           <div className="flex items-center gap-2">
+            <ExportPDFButton
+              targetId="gpa-calculator-export"
+              filename="unigrade-gpa"
+              options={{
+                title: "GPA Result",
+                formula: "GPA = Σ(grade_points × credits) ÷ Σ(credits)",
+                gradingRules: UNIVERSITY_CONFIG.name,
+                inputs: subjects.map((s, idx) => ({
+                  label: s.name || `Subject ${idx + 1}`,
+                  value: `${s.credits} cr, ${s.grade}`,
+                })),
+              }}
+            />
             <button
               onClick={resetSubjects}
               className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-lg border border-border hover:bg-secondary transition-all"

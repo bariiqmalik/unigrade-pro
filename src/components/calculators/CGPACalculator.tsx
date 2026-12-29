@@ -7,6 +7,7 @@ import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
+import { ExportPDFButton } from "@/components/shared/ExportPDFButton";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
@@ -35,12 +36,25 @@ export function CGPACalculator() {
     trendIcons[result.trend];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div id="cgpa-calculator-export" className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       {/* ── Semesters Table ── */}
       <div className="lg:col-span-3 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">Semesters</h2>
           <div className="flex gap-2">
+            <ExportPDFButton
+              targetId="cgpa-calculator-export"
+              filename="unigrade-cgpa"
+              options={{
+                title: "CGPA Result",
+                formula: "CGPA = Σ(semester_gpa × credits) ÷ Σ(credits)",
+                gradingRules: UNIVERSITY_CONFIG.name,
+                inputs: semesters.map((s) => ({
+                  label: s.label,
+                  value: `${s.gpa === null ? "blank" : s.gpa.toFixed(2)} (${s.credits} cr)`,
+                })),
+              }}
+            />
             <button
               onClick={resetSemesters}
               className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-lg border border-border hover:bg-secondary transition-all"
