@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
+import { PixelAnimeCompanion, type PixelMood } from "@/components/shared/PixelAnimeCompanion";
 import { calculateAttendance } from "@/lib/calculations";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
@@ -46,16 +47,21 @@ const statusConfig = {
 };
 
 export function AttendanceCalculator() {
-  const [attended, setAttended] = useState(45);
-  const [total, setTotal] = useState(60);
-  const [, saveAttendance] = useLocalStorage("unigrade_attendance", null as null | ReturnType<typeof calculateAttendance>);
+  const [attended, setAttended] = useLocalStorage<number>("unigrade_attendance_attended", 45);
+  const [total, setTotal] = useLocalStorage<number>("unigrade_attendance_total", 60);
 
-  const result = calculateAttendance(attended, total);
+  const safeTotal = Math.max(0, Number.isFinite(total) ? total : 0);
+  const safeAttended = Math.max(0, Math.min(safeTotal, Number.isFinite(attended) ? attended : 0));
+  const result = calculateAttendance(safeAttended, safeTotal);
   const config = statusConfig[result.status];
-
-  useEffect(() => {
-    saveAttendance(result);
-  }, [result]);
+  const pixelMood: PixelMood =
+    result.percentage >= 99.9
+      ? "legendary"
+      : result.percentage >= 75
+        ? "happy"
+        : result.percentage >= 65
+          ? "nervous"
+          : "critical";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -132,6 +138,9 @@ export function AttendanceCalculator() {
           </div>
         </div>
 
+        {/* Pixel Anime Companion reacting to attendance milestones */}
+        <PixelAnimeCompanion mood={pixelMood} percentage={result.percentage} />
+
         {/* Rules info */}
         <div className="rounded-xl border border-border bg-secondary/50 p-4 space-y-2">
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
@@ -172,14 +181,18 @@ export function AttendanceCalculator() {
           />
 
           {/* Scale markers */}
-          <div className="mt-4 flex gap-4 text-xs text-muted-foreground">
+          <div className="mt-4 flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
             <div className="flex items-center gap-1">
               <div className="h-2.5 w-2.5 rounded-full bg-rose-500" />
               <span>Critical &lt;65%</span>
             </div>
             <div className="flex items-center gap-1">
+              <div className="h-2.5 w-2.5 rounded-full bg-orange-500" />
+              <span>Danger 65–74.9%</span>
+            </div>
+            <div className="flex items-center gap-1">
               <div className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-              <span>Warn &lt;75%</span>
+              <span>Warning 75–79.9%</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="h-2.5 w-2.5 rounded-full bg-emerald-500" />

@@ -29,13 +29,6 @@ export const softwareApplicationSchema = {
     price: "0",
     priceCurrency: "USD",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "1240",
-    bestRating: "5",
-    worstRating: "1",
-  },
   description:
     "UniGrade Pro is a free academic calculator suite for university students. Calculate GPA, CGPA, attendance percentage, and predict the minimum exam score needed to pass or achieve a target grade — instantly, with no sign-up required.",
   featureList: [

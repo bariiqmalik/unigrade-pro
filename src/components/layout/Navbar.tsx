@@ -137,6 +137,19 @@ export function Navbar() {
               </div>
 
               <Link
+                href="/calculator/attendance"
+                className={cn(
+                  "flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                  pathname === "/calculator/attendance"
+                    ? "text-primary bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                )}
+              >
+                <Users className="h-4 w-4" />
+                Attendance
+              </Link>
+
+              <Link
                 href="/planner"
                 className={cn(
                   "flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",

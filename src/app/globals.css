@@ -60,9 +60,14 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-pixel), var(--font-inter), monospace;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: auto;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-pixel-display), var(--font-pixel), monospace;
+    letter-spacing: -0.02em;
   }
 
   html {
@@ -82,12 +87,14 @@
   }
 
   .card-premium {
-    @apply rounded-xl border border-border bg-card;
-    @apply transition-colors duration-200 hover:border-foreground/25;
+    @apply rounded-none border-2 border-border bg-card;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.42);
+    @apply transition-all duration-150 hover:border-primary hover:-translate-x-0.5 hover:-translate-y-0.5;
   }
 
   .card-glass {
-    @apply rounded-xl border border-border bg-card/85 backdrop-blur-md;
+    @apply rounded-none border-2 border-border bg-card/90 backdrop-blur-md;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
   }
 
   .gradient-text {
@@ -111,10 +118,12 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-foreground px-5 py-2.5;
-    @apply text-sm font-medium text-background;
-    @apply transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5;
-    @apply active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background;
+    @apply inline-flex items-center justify-center rounded-none border-2 border-foreground bg-primary px-5 py-2.5;
+    @apply text-sm font-bold text-primary-foreground;
+    font-family: var(--font-pixel), monospace;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+    @apply transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110;
+    @apply active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-primary/40;
   }
 
   .btn-secondary {

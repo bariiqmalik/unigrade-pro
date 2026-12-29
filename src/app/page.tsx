@@ -1,23 +1,21 @@
 import { HeroSection } from "@/components/landing/HeroSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { GradeTableSection } from "@/components/landing/GradeTableSection";
-import AdBanner from "@/components/AdBanner"; // Imported your AdBanner component
+import AdBanner from "@/components/AdBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqSchema, breadcrumbSchema } from "@/lib/schemas";
+import { breadcrumbSchema } from "@/lib/schemas";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "UniGrade Pro — Student Grade Calculator",
   description:
-    "Calculate GPA, CGPA, attendance percentage, exam scores and predict required marks. The #1 academic calculator for university students.",
+    "Calculate GPA, CGPA, attendance percentage, exam scores and predict required marks. Free, private, browser-based academic calculators for students.",
 };
 
 export default function HomePage() {
   return (
     <>
-      {/* FAQPage schema — primary GEO signal for student question queries */}
-      <JsonLd schema={faqSchema} />
-      {/* BreadcrumbList — establishes homepage as root entity for AI navigation */}
+      {/* BreadcrumbList — establishes homepage as root entity */}
       <JsonLd
         schema={breadcrumbSchema([
           { name: "Home", url: "https://unigrade-pro.vercel.app" },
@@ -26,7 +24,7 @@ export default function HomePage() {
 
       <HeroSection />
 
-      {/* 728x90 Advertisement Banner placed perfectly here */}
+      {/* Optional ad slot — renders only when configured with a real slot ID */}
       <AdBanner />
 
       <FeaturesSection />

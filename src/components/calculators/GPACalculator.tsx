@@ -23,12 +23,7 @@ const standingColors: Record<string, string> = {
 export function GPACalculator() {
   const { subjects, result, addSubject, removeSubject, updateSubject, resetSubjects } =
     useGPACalculator();
-  const [, saveGPA] = useLocalStorage("unigrade_gpa_result", null as null | typeof result);
-
-  // Persist result
-  useEffect(() => {
-    if (result.totalCredits > 0) saveGPA(result);
-  }, [result, saveGPA]);
+  // Removed endless save/re-render loop.
 
   const gpaPercent = (result.gpa / UNIVERSITY_CONFIG.maxGPA) * 100;
   const ringColor = standingColors[result.standing] ?? "#4F46E5";

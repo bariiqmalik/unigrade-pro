@@ -10,6 +10,7 @@ import {
   Check,
   TrendingUp,
 } from "lucide-react";
+import { PixelAnimeCompanion, type PixelMood } from "@/components/shared/PixelAnimeCompanion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,6 +23,8 @@ export function HeroSection() {
   const isSafe = pct >= 75;
   const need = isSafe ? 0 : Math.ceil((0.75 * total - safeAttended) / 0.25);
   const canMiss = isSafe ? Math.floor(safeAttended / 0.75 - total) : 0;
+  const pixelMood: PixelMood =
+    pct >= 99.9 ? "legendary" : pct >= 75 ? "happy" : pct >= 65 ? "nervous" : "critical";
 
   return (
     <section className="relative hero-bg grid-pattern border-b border-border overflow-hidden">
@@ -124,6 +127,10 @@ export function HeroSection() {
                 >
                   {isSafe ? "Safe" : "At Risk"}
                 </span>
+              </div>
+
+              <div className="mb-5">
+                <PixelAnimeCompanion mood={pixelMood} percentage={pct} />
               </div>
 
               <div className="flex items-baseline justify-between mb-6">

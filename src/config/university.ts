@@ -9,7 +9,7 @@
 
 export const UNIVERSITY_CONFIG = {
   // ─── University Identity ────────────────────────────────────
-  name: "Your University",
+  name: "Generic 10-Point Scale (editable)",
   shortName: "UniGrade Pro",
   tagline: "Built specifically for students with accurate grading formulas.",
   logoText: "UG",
