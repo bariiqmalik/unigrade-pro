@@ -7,7 +7,7 @@ import { calculateCGPA, SemesterEntry, CGPAResult } from "@/lib/calculations";
 const defaultSemester = (n: number): SemesterEntry => ({
   id: generateId(),
   label: `Semester ${n}`,
-  gpa: 0,
+  gpa: null,
   credits: 24,
 });
 
@@ -28,7 +28,7 @@ export function useCGPACalculator() {
   }, []);
 
   const updateSemester = useCallback(
-    (id: string, field: keyof SemesterEntry, value: string | number) => {
+    (id: string, field: keyof SemesterEntry, value: string | number | null) => {
       setSemesters((prev) =>
         prev.map((s) => (s.id === id ? { ...s, [field]: value } : s))
       );

@@ -1,15 +1,13 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Calculator, Download, RefreshCw } from "lucide-react";
+import { Plus, Trash2, RefreshCw } from "lucide-react";
 import { useGPACalculator } from "@/hooks/useGPACalculator";
 import { GradeSelect, CreditSelect } from "@/components/shared/GradeSelect";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useEffect } from "react";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
@@ -23,12 +21,7 @@ const standingColors: Record<string, string> = {
 export function GPACalculator() {
   const { subjects, result, addSubject, removeSubject, updateSubject, resetSubjects } =
     useGPACalculator();
-  const [, saveGPA] = useLocalStorage("unigrade_gpa_result", null as null | typeof result);
-
-  // Persist result
-  useEffect(() => {
-    if (result.totalCredits > 0) saveGPA(result);
-  }, [result, saveGPA]);
+  // Removed endless save/re-render loop.
 
   const gpaPercent = (result.gpa / UNIVERSITY_CONFIG.maxGPA) * 100;
   const ringColor = standingColors[result.standing] ?? "#4F46E5";

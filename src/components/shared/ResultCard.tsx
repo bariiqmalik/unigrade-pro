@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { UNIVERSITY_CONFIG } from "@/config/university";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 interface ResultCardProps {

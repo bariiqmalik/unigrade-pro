@@ -14,6 +14,8 @@ const footerLinks = {
   ],
   Resources: [
     { href: "/dashboard", label: "Dashboard" },
+    { href: "/how-we-calculate", label: "How We Calculate" },
+    { href: "/privacy", label: "Privacy Policy" },
     { href: "/#grade-system", label: "Grade System" },
     { href: "/#features", label: "Features" },
   ],
@@ -39,7 +41,7 @@ export function Footer() {
               Calculate GPA, CGPA, attendance, and predict exam scores with precision.
             </p>
             <p className="mt-4 text-xs text-muted-foreground/60">
-              Configured for {UNIVERSITY_CONFIG.name} · 10-point grading scale
+              Configured for {UNIVERSITY_CONFIG.name} · Not affiliated with any university
             </p>
           </div>
 
@@ -80,13 +82,21 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a
+              href="https://github.com/bariiqmalik/unigrade-pro/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Report a wrong result
+            </a>
+            <a
               href="https://github.com/bariiqmalik/unigrade-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
               <Github className="h-3.5 w-3.5" />
-              <span>GitHub (Star ⭐)</span>
+              <span>GitHub</span>
             </a>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
               Made with <Heart className="h-3 w-3 text-rose-500 fill-rose-500" /> for students

@@ -7,8 +7,6 @@ import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useEffect } from "react";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
@@ -28,11 +26,7 @@ const trendIcons = {
 export function CGPACalculator() {
   const { semesters, result, addSemester, removeSemester, updateSemester, resetSemesters } =
     useCGPACalculator();
-  const [, saveCGPA] = useLocalStorage("unigrade_cgpa_result", null as null | typeof result);
-
-  useEffect(() => {
-    if (result.totalCredits > 0) saveCGPA(result);
-  }, [result, saveCGPA]);
+  // Removed endless save/re-render loop; user inputs will be persisted directly.
 
   const cgpaPercent = (result.cgpa / UNIVERSITY_CONFIG.maxGPA) * 100;
   const ringColor = standingColors[result.standing] ?? "#4F46E5";
@@ -69,7 +63,7 @@ export function CGPACalculator() {
 
         <div className="space-y-2">
           <AnimatePresence initial={false}>
-            {semesters.map((sem, i) => (
+            {semesters.map((sem) => (
               <motion.div
                 key={sem.id}
                 initial={{ opacity: 0, x: -20, height: 0 }}
@@ -95,9 +89,23 @@ export function CGPACalculator() {
                       min={0}
                       max={UNIVERSITY_CONFIG.maxGPA}
                       step={0.01}
-                      value={sem.gpa || ""}
-                      placeholder="0.00"
-                      onChange={(e) => updateSemester(sem.id, "gpa", parseFloat(e.target.value) || 0)}
+                      value={sem.gpa === null ? "" : sem.gpa}
+                      placeholder="Blank"
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (raw === "") {
+                          updateSemester(sem.id, "gpa", null);
+                        } else {
+                          const parsed = parseFloat(raw);
+                          if (!Number.isNaN(parsed)) {
+                            updateSemester(
+                              sem.id,
+                              "gpa",
+                              Math.max(0, Math.min(UNIVERSITY_CONFIG.maxGPA, parsed))
+                            );
+                          }
+                        }
+                      }}
                       className="input-premium text-xs py-2"
                       id={`sem-gpa-${sem.id}`}
                     />
@@ -143,7 +151,7 @@ export function CGPACalculator() {
         )}
 
         {/* Semester GPA mini bars */}
-        {semesters.some(s => s.gpa > 0) && (
+        {semesters.some(s => s.gpa !== null) && (
           <div className="card-premium p-4 mt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
               GPA Progress
@@ -155,13 +163,13 @@ export function CGPACalculator() {
                   <div className="flex-1 h-2 bg-secondary rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
-                      animate={{ width: `${(sem.gpa / UNIVERSITY_CONFIG.maxGPA) * 100}%` }}
+                      animate={{ width: `${((sem.gpa ?? 0) / UNIVERSITY_CONFIG.maxGPA) * 100}%` }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                       className="h-full rounded-full bg-gradient-primary"
                     />
                   </div>
                   <span className="text-xs font-semibold text-foreground w-10 text-right">
-                    {sem.gpa.toFixed(2)}
+                    {sem.gpa === null ? "—" : sem.gpa.toFixed(2)}
                   </span>
                 </div>
               ))}

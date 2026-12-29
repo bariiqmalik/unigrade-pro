@@ -1,21 +1,7 @@
 "use client";
 
-/**
- * AdBanner.tsx — Google AdSense display unit for UniGrade Pro.
- *
- * Performance contract:
- *  • This component is a CLIENT component — it calls `adsbygoogle.push()` only
- *    after hydration, never blocking SSR or FCP.
- *  • The actual adsbygoogle.js library is loaded via `next/script strategy="lazyOnload"`
- *    in layout.tsx, which defers the network fetch until after all page resources
- *    are loaded (equivalent to window.onload + idle time).
- *  • This component simply renders the <ins> slot and triggers the push once the
- *    script is already resident — no redundant script load here.
- */
-
 import { useEffect } from "react";
 
-// Extend the Window interface to satisfy TypeScript for the adsbygoogle global.
 declare global {
   interface Window {
     adsbygoogle: unknown[];
@@ -23,31 +9,33 @@ declare global {
 }
 
 interface AdBannerProps {
-  /** AdSense data-ad-slot value — unique per ad unit created in your AdSense dashboard */
+  /** Real AdSense data-ad-slot ID. If omitted or "auto", nothing is rendered. */
   adSlot?: string;
-  /** Ad format: "auto", "rectangle", "vertical", "horizontal" */
   adFormat?: string;
-  /** Whether to enable full-width responsive mode */
   fullWidthResponsive?: boolean;
   className?: string;
 }
 
 export default function AdBanner({
-  adSlot = "auto",
+  adSlot,
   adFormat = "auto",
   fullWidthResponsive = true,
   className = "",
 }: AdBannerProps) {
+  const hasRealSlot = Boolean(adSlot && adSlot !== "auto");
+
   useEffect(() => {
+    if (!hasRealSlot) return;
     try {
-      // Push only once the adsbygoogle script (loaded via next/script lazyOnload)
-      // has initialised the global array. The try/catch silences the benign
-      // "adsbygoogle already defined" warning during React Strict Mode double-invokes.
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
-      // Silently ignore — happens in dev Strict Mode double-effect fire.
+      // Ignore Strict Mode double-invoke warnings
     }
-  }, []);
+  }, [hasRealSlot]);
+
+  if (!hasRealSlot) {
+    return null;
+  }
 
   return (
     <div className={`ad-banner-wrapper overflow-hidden text-center ${className}`}>

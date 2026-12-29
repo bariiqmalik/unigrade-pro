@@ -66,7 +66,7 @@ export function calculateGPA(subjects: SubjectEntry[]): GPAResult {
 export interface SemesterEntry {
   id: string;
   label: string;
-  gpa: number;
+  gpa: number | null;
   credits: number;
 }
 
@@ -81,7 +81,13 @@ export interface CGPAResult {
 
 export function calculateCGPA(semesters: SemesterEntry[]): CGPAResult {
   const valid = semesters.filter(
-    (s) => s.credits > 0 && s.gpa >= 0 && s.gpa <= UNIVERSITY_CONFIG.maxGPA
+    (s): s is SemesterEntry & { gpa: number } =>
+      s.credits > 0 &&
+      s.gpa !== null &&
+      typeof s.gpa === "number" &&
+      !Number.isNaN(s.gpa) &&
+      s.gpa >= 0 &&
+      s.gpa <= UNIVERSITY_CONFIG.maxGPA
   );
 
   if (valid.length === 0) {
@@ -181,16 +187,17 @@ export function calculateAttendance(
   // Classes needed to reach 75%: solve (attended + x) / (total + x) = 0.75
   // => attended + x = 0.75 * total + 0.75x => x(1 - 0.75) = 0.75*total - attended
   // => x = (0.75*total - attended) / 0.25
+  const EPSILON = 1e-9;
   const target = minRequired / 100;
   const numerator = target * total - attended;
   const classesNeededFor75 =
-    percentage >= minRequired
+    percentage >= minRequired - EPSILON
       ? 0
-      : Math.ceil(numerator / (1 - target));
+      : Math.ceil(numerator / (1 - target) - EPSILON);
 
   // Max missable: solve (attended) / (total + x) = 0.75 => total+x = attended/0.75 => x = attended/0.75 - total
   const maxFutureTotal = attended / target;
-  const maxMissable = Math.max(0, Math.floor(maxFutureTotal - total));
+  const maxMissable = Math.max(0, Math.floor(maxFutureTotal - total + EPSILON));
 
   return {
     percentage,
@@ -315,19 +322,22 @@ export function calculateRequiredMarks(
     (g) => g.letter === targetGradeLetter
   ) ?? UNIVERSITY_CONFIG.gradeScale[UNIVERSITY_CONFIG.gradeScale.length - 2];
 
+  const EPSILON = 1e-9;
   const targetMarks = gradeEntry.minMarks;
-  const internalWeight = 100 - finalExamWeight;
+  const safeWeight = Math.max(0, Math.min(100, finalExamWeight));
 
-  // currentScore is assumed to be out of 100 but only covers (internalWeight) portion
-  // Actual contribution: currentScore * (internalWeight/100)
-  const currentContribution = currentScore * (internalWeight / 100);
+  // currentScore is points achieved out of (100 - finalExamWeight)
+  const needed =
+    safeWeight > 0
+      ? ((targetMarks - currentScore) / safeWeight) * 100
+      : targetMarks - currentScore <= 0
+      ? 0
+      : Infinity;
 
-  // Need: currentContribution + finalScore * (finalWeight/100) >= targetMarks
-  // finalScore * (finalWeight/100) >= targetMarks - currentContribution
-  // finalScore >= (targetMarks - currentContribution) / (finalWeight/100)
-
-  const needed = (targetMarks - currentContribution) / (finalExamWeight / 100);
-  const requiredMarks = Math.ceil(needed);
+  const requiredMarks =
+    needed === Infinity
+      ? Infinity
+      : Math.ceil(needed - EPSILON);
   const isAchievable = requiredMarks <= 100;
 
   let message: string;
