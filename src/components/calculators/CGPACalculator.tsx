@@ -7,8 +7,6 @@ import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useEffect } from "react";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
@@ -65,7 +63,7 @@ export function CGPACalculator() {
 
         <div className="space-y-2">
           <AnimatePresence initial={false}>
-            {semesters.map((sem, i) => (
+            {semesters.map((sem) => (
               <motion.div
                 key={sem.id}
                 initial={{ opacity: 0, x: -20, height: 0 }}

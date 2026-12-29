@@ -7,21 +7,18 @@ import { useState, useEffect } from "react";
 import {
   GraduationCap,
   Calculator,
-  BarChart3,
   Menu,
   X,
   ChevronDown,
   BookOpen,
   TrendingUp,
   Users,
-  Clock,
   Target,
   LayoutDashboard,
   CalendarClock,
   Star,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
-import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
 
 const calculators = [

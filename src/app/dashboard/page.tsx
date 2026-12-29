@@ -11,7 +11,6 @@ import {
   BookOpen,
   LayoutDashboard,
   ArrowRight,
-  RefreshCw,
 } from "lucide-react";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";

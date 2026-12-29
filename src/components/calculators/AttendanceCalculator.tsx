@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";

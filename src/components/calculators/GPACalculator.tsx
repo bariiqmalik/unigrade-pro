@@ -1,15 +1,13 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Calculator, Download, RefreshCw } from "lucide-react";
+import { Plus, Trash2, RefreshCw } from "lucide-react";
 import { useGPACalculator } from "@/hooks/useGPACalculator";
 import { GradeSelect, CreditSelect } from "@/components/shared/GradeSelect";
 import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { ProgressRing } from "@/components/shared/ProgressRing";
 import { UNIVERSITY_CONFIG } from "@/config/university";
 import { cn } from "@/lib/utils";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useEffect } from "react";
 
 const standingColors: Record<string, string> = {
   "Distinction": "#10B981",
