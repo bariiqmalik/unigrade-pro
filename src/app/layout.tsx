@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Press_Start_2P, Silkscreen } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { AuthGate } from "@/components/providers/AuthGate";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -151,7 +152,9 @@ export default function RootLayout({
         >
           <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <AuthGate>{children}</AuthGate>
+            </main>
             <SpeedInsights /> {/* Injected real user experience tracking right here */}
             <Footer />
           </div>
